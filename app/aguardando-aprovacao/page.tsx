@@ -1,6 +1,14 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { canAccessPainel, getSessionUser } from "@/lib/auth";
+
+export const metadata: Metadata = {
+  title: "Aguardando Aprovação | Energia Prospectar",
+  description: "Conta registrada aguardando liberação de perfil por um administrador.",
+  alternates: { canonical: "/aguardando-aprovacao" },
+  robots: { index: false, follow: false },
+};
 
 export default async function AguardandoAprovacaoPage() {
   const user = await getSessionUser();

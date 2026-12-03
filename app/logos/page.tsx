@@ -1,14 +1,15 @@
+import type { Metadata } from "next";
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowLeft, Download, Sparkles, CheckCircle2 } from "lucide-react";
+import { ArrowLeft, Download, Sparkles } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Galeria de Logos | Energia Prospectar — 5 Propostas Oficiais (400x150px)",
   description:
     "5 opções conceituais profissionais no formato 400x150px com tema de energia e visão para o futuro.",
+  alternates: { canonical: "/logos" },
 };
 
 export default function LogosPage() {

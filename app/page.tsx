@@ -14,24 +14,41 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "Organization",
+      "@id": `${SITE_INFO.url}/#organization`,
       name: SITE_INFO.name,
       url: SITE_INFO.url,
-      logo: SITE_INFO.logo,
+      logo: {
+        "@type": "ImageObject",
+        url: SITE_INFO.logo,
+        width: 1547,
+        height: 480,
+      },
       description: SITE_INFO.description,
       contactPoint: {
         "@type": "ContactPoint",
         telephone: `+${SITE_INFO.primaryPhoneRaw}`,
         contactType: "customer service",
+        areaServed: "BR",
         availableLanguage: ["Portuguese"],
       },
       knowsAbout: SITE_INFO.knowsAbout,
     },
     {
+      "@type": "WebSite",
+      "@id": `${SITE_INFO.url}/#website`,
+      url: SITE_INFO.url,
+      name: SITE_INFO.name,
+      publisher: { "@id": `${SITE_INFO.url}/#organization` },
+      inLanguage: "pt-BR",
+    },
+    {
       "@type": "Service",
+      "@id": `${SITE_INFO.url}/#service`,
       name: "Energia por Assinatura e Mercado Livre de Energia",
       serviceType: "Gestão de Energia e Geração Distribuída",
       provider: {
         "@type": "Organization",
+        "@id": `${SITE_INFO.url}/#organization`,
         name: SITE_INFO.name,
         url: SITE_INFO.url,
       },
