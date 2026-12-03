@@ -1,16 +1,16 @@
 import crypto from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
-import { signPayload } from "@/lib/auth";
+import { getAuthCookieNames, signPayload } from "@/lib/auth";
 import { getRequiredEnv } from "@/lib/env";
-
-const OAUTH_COOKIE = "ep_oauth_state";
+import { getCanonicalOrigin, isHttpsRequest } from "@/lib/security";
 
 export async function GET(request: NextRequest) {
+  const origin = getCanonicalOrigin(request);
   try {
     const clientId = getRequiredEnv("GOOGLE_CLIENT_ID");
     getRequiredEnv("AUTH_SECRET");
-    const origin = request.nextUrl.origin;
     const redirectUri = `${origin}/api/auth/callback/google`;
+    const isReauth = request.nextUrl.searchParams.get("reauth") === "1";
 
     const state = crypto.randomBytes(24).toString("base64url");
     const codeVerifier = crypto.randomBytes(32).toString("base64url");
@@ -27,21 +27,28 @@ export async function GET(request: NextRequest) {
     authUrl.searchParams.set("state", state);
     authUrl.searchParams.set("code_challenge", codeChallenge);
     authUrl.searchParams.set("code_challenge_method", "S256");
-    authUrl.searchParams.set("prompt", "select_account");
+    authUrl.searchParams.set("prompt", isReauth ? "login" : "select_account");
+    if (isReauth) {
+      authUrl.searchParams.set("max_age", "0");
+    }
 
-    const signedCookie = signPayload(JSON.stringify({ state, codeVerifier }));
+    const signedCookie = signPayload(
+      JSON.stringify({ state, codeVerifier, reauth: isReauth, iat: Date.now() })
+    );
 
+    const https = isHttpsRequest(request);
+    const cookieNames = getAuthCookieNames(https);
     const response = NextResponse.redirect(authUrl);
-    response.cookies.set(OAUTH_COOKIE, signedCookie, {
+    response.cookies.set(cookieNames.oauth, signedCookie, {
       httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
+      secure: https,
       sameSite: "lax",
       path: "/",
       maxAge: 600,
     });
     return response;
   } catch (err) {
-    console.error("[auth/google] erro de configuracao:", err instanceof Error ? err.message : err);
-    return NextResponse.redirect(new URL("/login?error=config", request.url));
+    console.error("[auth/google] erro de configuracao:", err instanceof Error ? err.message : "unknown");
+    return NextResponse.redirect(new URL("/login?error=config", origin));
   }
 }

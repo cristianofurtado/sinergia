@@ -22,9 +22,11 @@ interface NavUser {
 
 function PainelNav({
   user,
+  csrfToken,
   onNavigate,
 }: {
   user: NavUser;
+  csrfToken: string;
   onNavigate?: () => void;
 }) {
   const pathname = usePathname();
@@ -90,6 +92,7 @@ function PainelNav({
             <p className="text-[11px] text-sky-200 uppercase tracking-wider">{user.role}</p>
           </div>
           <form action="/api/auth/logout" method="POST">
+            <input type="hidden" name="_csrf" value={csrfToken} />
             <button
               type="submit"
               title="Sair"
@@ -107,9 +110,11 @@ function PainelNav({
 
 export function PainelShell({
   user,
+  csrfToken,
   children,
 }: {
   user: NavUser;
+  csrfToken: string;
   children: React.ReactNode;
 }) {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -149,14 +154,14 @@ export function PainelShell({
             aria-hidden="true"
           />
           <aside className="relative z-50 w-72 max-w-[85vw] bg-[#0e526c] text-white p-5 h-full overflow-y-auto">
-            <PainelNav user={user} onNavigate={() => setMobileOpen(false)} />
+            <PainelNav user={user} csrfToken={csrfToken} onNavigate={() => setMobileOpen(false)} />
           </aside>
         </div>
       )}
 
       {/* Sidebar fixa desktop */}
       <aside className="hidden lg:block w-64 shrink-0 bg-[#0e526c] text-white p-5 lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto">
-        <PainelNav user={user} />
+        <PainelNav user={user} csrfToken={csrfToken} />
       </aside>
 
       {/* Conteúdo principal */}

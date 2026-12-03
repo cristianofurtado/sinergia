@@ -76,10 +76,12 @@ export function AdminDashboard({
   initialFiles,
   initialUsers,
   initialLogs,
+  csrfToken,
 }: {
   initialFiles: PainelFileItem[];
   initialUsers: AdminUserItem[];
   initialLogs: AuditLogItem[];
+  csrfToken: string;
 }) {
   const router = useRouter();
   const [activeTab, setActiveTab] = useState<AdminTab>("conteudo");
@@ -170,7 +172,7 @@ export function AdminDashboard({
         const derivedTitle = cleanTitle || cleanText.split("\n")[0].slice(0, 80);
         const res = await fetch("/api/admin/files", {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: { "Content-Type": "application/json", "x-csrf-token": csrfToken },
           body: JSON.stringify({ title: derivedTitle, textBody: cleanText }),
         });
         if (!res.ok) {
@@ -198,7 +200,7 @@ export function AdminDashboard({
           : undefined;
         const res = await fetch("/api/admin/files", {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: { "Content-Type": "application/json", "x-csrf-token": csrfToken },
           body: JSON.stringify({
             linkUrl: link.raw,
             category: category === "auto" ? "auto" : category,
@@ -230,7 +232,7 @@ export function AdminDashboard({
         setProgress(`[${i + 1}/${queuedFiles.length}] Preparando ${file.name}...`);
         const presignRes = await fetch("/api/files/presign", {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: { "Content-Type": "application/json", "x-csrf-token": csrfToken },
           body: JSON.stringify({
             action: "put",
             category: targetCat,
@@ -243,12 +245,12 @@ export function AdminDashboard({
 
         const presignData = (await presignRes.json().catch(() => ({}))) as {
           uploadUrl?: string;
-          r2Key?: string;
+          uploadToken?: string;
           contentType?: string;
           error?: string;
         };
 
-        if (!presignRes.ok || !presignData.uploadUrl || !presignData.r2Key) {
+        if (!presignRes.ok || !presignData.uploadUrl || !presignData.uploadToken) {
           setFeedback({
             type: "error",
             text: presignData.error ?? `Erro ao preparar envio de ${file.name}`,
@@ -283,7 +285,7 @@ export function AdminDashboard({
         setProgress(`[${i + 1}/${queuedFiles.length}] Confirmando ${file.name}...`);
         const confirmRes = await fetch("/api/files/presign", {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: { "Content-Type": "application/json", "x-csrf-token": csrfToken },
           body: JSON.stringify({
             action: "confirm",
             category: targetCat,
@@ -292,7 +294,7 @@ export function AdminDashboard({
             mimeType: presignData.contentType || mimeType,
             sizeBytes: file.size,
             fileName: file.name,
-            r2Key: presignData.r2Key,
+            uploadToken: presignData.uploadToken,
           }),
         });
 
@@ -334,7 +336,7 @@ export function AdminDashboard({
   async function handleSaveEdit(id: string) {
     const res = await fetch("/api/admin/files", {
       method: "PATCH",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", "x-csrf-token": csrfToken },
       body: JSON.stringify({
         id,
         title: editTitle,
@@ -364,7 +366,10 @@ export function AdminDashboard({
 
   async function handleDeleteFile(id: string) {
     if (!window.confirm("Confirmar exclusão definitiva do item?")) return;
-    const res = await fetch(`/api/admin/files?id=${encodeURIComponent(id)}`, { method: "DELETE" });
+    const res = await fetch(`/api/admin/files?id=${encodeURIComponent(id)}`, {
+      method: "DELETE",
+      headers: { "x-csrf-token": csrfToken },
+    });
     if (res.ok) {
       setFiles((prev) => prev.filter((f) => f.id !== id));
     }
@@ -373,13 +378,22 @@ export function AdminDashboard({
   async function handleRoleChange(userId: string, role: AdminUserItem["role"]) {
     const res = await fetch("/api/admin/users", {
       method: "PATCH",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", "x-csrf-token": csrfToken },
       body: JSON.stringify({ userId, role }),
     });
     if (res.ok) {
       setUsers((prev) => prev.map((u) => (u.id === userId ? { ...u, role } : u)));
+      setFeedback({ type: "success", text: "Papel do usuário atualizado com sucesso." });
     } else {
-      const err = (await res.json().catch(() => ({}))) as { error?: string };
+      const err = (await res.json().catch(() => ({}))) as {
+        error?: string;
+        code?: string;
+        reauthUrl?: string;
+      };
+      if (err.code === "REAUTH_REQUIRED" && err.reauthUrl) {
+        window.location.assign(err.reauthUrl);
+        return;
+      }
       setFeedback({ type: "error", text: err.error ?? "Erro ao atualizar papel" });
     }
   }

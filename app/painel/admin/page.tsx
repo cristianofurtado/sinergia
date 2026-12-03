@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { getDb } from "@/db";
 import { auditLogs, files, users } from "@/db/schema";
 import { getSessionUser } from "@/lib/auth";
+import { deriveCsrfToken } from "@/lib/security";
 import { AdminDashboard } from "@/components/painel/admin-dashboard";
 
 export const dynamic = "force-dynamic";
@@ -24,8 +25,9 @@ export default async function AdminPage() {
   if (user.role !== "admin") redirect("/painel");
 
   const db = getDb();
+  const csrfToken = deriveCsrfToken(user.sessionId);
   const [fileList, userList, rawLogs] = await Promise.all([
-    db.select().from(files).orderBy(desc(files.createdAt)),
+    db.select().from(files).orderBy(desc(files.createdAt)).limit(500),
     db
       .select({
         id: users.id,
@@ -33,7 +35,8 @@ export default async function AdminPage() {
         name: users.name,
         role: users.role,
       })
-      .from(users),
+      .from(users)
+      .limit(500),
     db
       .select({
         id: auditLogs.id,
@@ -93,6 +96,7 @@ export default async function AdminPage() {
         initialFiles={fileList}
         initialUsers={userList}
         initialLogs={logList}
+        csrfToken={csrfToken}
       />
     </div>
   );

@@ -1,9 +1,10 @@
 import "server-only";
 import crypto from "node:crypto";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { eq, and, gt, inArray } from "drizzle-orm";
 import { getDb } from "@/db";
 import { sessions, users, auditLogs } from "@/db/schema";
+import { logSecurityEvent } from "@/lib/logger";
 
 export type UserRole = "pendente" | "colaborador" | "admin" | "bloqueado";
 
@@ -14,10 +15,33 @@ export interface SessionUser {
   avatarUrl: string | null;
   role: UserRole;
   sessionId: string;
+  sessionCreatedAt: string;
 }
 
 export const SESSION_COOKIE_NAME = "ep_session";
-const SESSION_TTL_MS = 1000 * 60 * 60 * 24 * 7; // 7 dias
+export const HOST_SESSION_COOKIE_NAME = "__Host-ep_session";
+export const OAUTH_COOKIE_NAME = "ep_oauth_state";
+export const HOST_OAUTH_COOKIE_NAME = "__Host-ep_oauth_state";
+export const IDLE_COOKIE_NAME = "ep_idle";
+export const HOST_IDLE_COOKIE_NAME = "__Host-ep_idle";
+
+export const SESSION_TTL_MS = 1000 * 60 * 60 * 24 * 7; // 7 dias (expiração absoluta)
+export const IDLE_TTL_MS = 1000 * 60 * 60 * 12; // 12 horas (expiração por inatividade)
+export const REAUTH_WINDOW_MS = 1000 * 60 * 30; // 30 minutos para ações críticas
+
+export function getAuthCookieNames(https: boolean) {
+  return https
+    ? {
+        session: HOST_SESSION_COOKIE_NAME,
+        oauth: HOST_OAUTH_COOKIE_NAME,
+        idle: HOST_IDLE_COOKIE_NAME,
+      }
+    : {
+        session: SESSION_COOKIE_NAME,
+        oauth: OAUTH_COOKIE_NAME,
+        idle: IDLE_COOKIE_NAME,
+      };
+}
 
 function getAuthSecret(): string {
   const secret = process.env.AUTH_SECRET?.trim();
@@ -75,12 +99,21 @@ export function isAdminEmail(email: string): boolean {
 }
 
 export async function getSessionUser(): Promise<SessionUser | null> {
+  if (!process.env.TURSO_DATABASE_URL?.trim()) return null;
+
   const cookieStore = await cookies();
-  const token = cookieStore.get(SESSION_COOKIE_NAME)?.value;
-  if (!token || !process.env.TURSO_DATABASE_URL?.trim()) return null;
+  const headerStore = await headers();
+  const isHttps = headerStore.get("x-forwarded-proto")?.split(",")[0]?.trim().toLowerCase() === "https";
+
+  const token = isHttps
+    ? cookieStore.get(HOST_SESSION_COOKIE_NAME)?.value
+    : cookieStore.get(HOST_SESSION_COOKIE_NAME)?.value ?? cookieStore.get(SESSION_COOKIE_NAME)?.value;
+
+  if (!token) return null;
 
   const db = getDb();
-  const nowIso = new Date().toISOString();
+  const nowMs = Date.now();
+  const nowIso = new Date(nowMs).toISOString();
   const hashes = process.env.AUTH_SECRET?.trim()
     ? [hashToken(token), legacySha256(token)]
     : [legacySha256(token)];
@@ -88,6 +121,7 @@ export async function getSessionUser(): Promise<SessionUser | null> {
   const rows = await db
     .select({
       sessionId: sessions.id,
+      sessionCreatedAt: sessions.createdAt,
       id: users.id,
       email: users.email,
       name: users.name,
@@ -101,30 +135,70 @@ export async function getSessionUser(): Promise<SessionUser | null> {
 
   const row = rows[0];
   if (!row || row.role === "bloqueado") return null;
+
+  // Verificação de expiração por inatividade (AUTH-04)
+  const idleRaw = isHttps
+    ? cookieStore.get(HOST_IDLE_COOKIE_NAME)?.value
+    : cookieStore.get(HOST_IDLE_COOKIE_NAME)?.value ?? cookieStore.get(IDLE_COOKIE_NAME)?.value;
+
+  if (idleRaw) {
+    const idlePayload = verifySignedPayload<{ sid: string; lastSeen: number }>(idleRaw);
+    if (
+      !idlePayload ||
+      idlePayload.sid !== row.sessionId ||
+      typeof idlePayload.lastSeen !== "number" ||
+      nowMs - idlePayload.lastSeen > IDLE_TTL_MS
+    ) {
+      return null;
+    }
+  } else {
+    const createdMs = Date.parse(row.sessionCreatedAt);
+    if (!Number.isFinite(createdMs) || nowMs - createdMs > IDLE_TTL_MS) {
+      return null;
+    }
+  }
+
   return row;
 }
 
-export async function createUserSession(userId: string): Promise<{ token: string; expiresAt: Date }> {
+export async function createUserSession(
+  userId: string
+): Promise<{ sessionId: string; token: string; expiresAt: Date; idleCookieValue: string }> {
   const db = getDb();
+  const sessionId = crypto.randomUUID();
   const token = crypto.randomBytes(32).toString("base64url");
-  const expiresAt = new Date(Date.now() + SESSION_TTL_MS);
+  const nowMs = Date.now();
+  const expiresAt = new Date(nowMs + SESSION_TTL_MS);
   await db.insert(sessions).values({
-    id: crypto.randomUUID(),
+    id: sessionId,
     userId,
     tokenHash: hashToken(token),
     expiresAt: expiresAt.toISOString(),
-    createdAt: new Date().toISOString(),
+    createdAt: new Date(nowMs).toISOString(),
   });
-  return { token, expiresAt };
+  const idleCookieValue = signPayload(JSON.stringify({ sid: sessionId, lastSeen: nowMs }));
+  return { sessionId, token, expiresAt, idleCookieValue };
 }
 
 export async function revokeSessionByToken(token: string): Promise<void> {
-  if (!process.env.TURSO_DATABASE_URL?.trim()) return;
+  if (!process.env.TURSO_DATABASE_URL?.trim() || !token) return;
   const db = getDb();
   const hashes = process.env.AUTH_SECRET?.trim()
     ? [hashToken(token), legacySha256(token)]
     : [legacySha256(token)];
   await db.delete(sessions).where(inArray(sessions.tokenHash, hashes));
+}
+
+export async function revokeAllUserSessions(userId: string): Promise<void> {
+  if (!process.env.TURSO_DATABASE_URL?.trim() || !userId) return;
+  const db = getDb();
+  await db.delete(sessions).where(eq(sessions.userId, userId));
+}
+
+export function isRecentAuth(sessionCreatedAt: string): boolean {
+  const createdMs = Date.parse(sessionCreatedAt);
+  if (!Number.isFinite(createdMs)) return false;
+  return Date.now() - createdMs <= REAUTH_WINDOW_MS;
 }
 
 export async function logAudit(params: {
@@ -134,6 +208,17 @@ export async function logAudit(params: {
   targetId: string;
   metadata?: Record<string, unknown>;
 }) {
+  logSecurityEvent({
+    level: params.action === "login_failed" ? "warn" : "info",
+    event: `audit.${params.action}`,
+    actorId: params.actorId,
+    metadata: {
+      targetType: params.targetType,
+      targetId: params.targetId,
+      ...(params.metadata ?? {}),
+    },
+  });
+
   if (!process.env.TURSO_DATABASE_URL?.trim()) return;
   const db = getDb();
   await db.insert(auditLogs).values({

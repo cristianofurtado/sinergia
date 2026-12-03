@@ -1,16 +1,22 @@
 import { asc, eq } from "drizzle-orm";
+import { redirect } from "next/navigation";
 import { getDb } from "@/db";
 import { files, users } from "@/db/schema";
-import { getSessionUser } from "@/lib/auth";
+import { canAccessPainel, getSessionUser } from "@/lib/auth";
 import { mustForceAttachment } from "@/lib/file-validation";
 import { createPresignedDownloadUrl } from "@/lib/r2";
+import { deriveCsrfToken } from "@/lib/security";
 import { ChatColaboradores, type ChatFeedItem } from "@/components/painel/chat-colaboradores";
 
 export const dynamic = "force-dynamic";
 
 export default async function PainelPage() {
   const currentUser = await getSessionUser();
-  const isAdmin = currentUser?.role === "admin";
+  if (!currentUser) redirect("/login");
+  if (!canAccessPainel(currentUser.role)) redirect("/aguardando-aprovacao");
+
+  const isAdmin = currentUser.role === "admin";
+  const csrfToken = deriveCsrfToken(currentUser.sessionId);
 
   const rows = process.env.TURSO_DATABASE_URL?.trim()
     ? await getDb()
@@ -29,6 +35,7 @@ export default async function PainelPage() {
         .from(files)
         .leftJoin(users, eq(files.uploadedBy, users.id))
         .orderBy(asc(files.createdAt))
+        .limit(500)
     : [];
 
   const canSignR2 = Boolean(
@@ -49,7 +56,6 @@ export default async function PainelPage() {
           expiresInSeconds: 3600,
         }).catch(() => null);
       } else if (!row.r2Key && row.mimeType.endsWith("/external-url")) {
-        // Se for YouTube, Vimeo ou Google Drive, usa o link direto para o iframe embed
         const isEmbedIframe =
           row.originalName.includes("youtube.com") ||
           row.originalName.includes("youtu.be") ||
@@ -61,9 +67,6 @@ export default async function PainelPage() {
         if (isEmbedIframe) {
           mediaUrl = row.originalName;
         } else {
-          // Para todo outro link externo (vídeo direto, áudio, imagem ou doc em servidor privado),
-          // mascara através da rota interna /api/media/[id].
-          // Assim, a URL real, o servidor, porta e subdomínio nunca são expostos ao usuário!
           mediaUrl = `/api/media/${encodeURIComponent(row.id)}`;
         }
       }
@@ -71,7 +74,7 @@ export default async function PainelPage() {
         id: row.id,
         category: row.category,
         title: row.title,
-        originalName: row.title, // Mascara o originalName para não vazar a URL no client
+        originalName: row.title,
         mimeType: row.mimeType,
         sizeBytes: row.sizeBytes,
         textBody: row.textBody,
@@ -82,5 +85,5 @@ export default async function PainelPage() {
     })
   );
 
-  return <ChatColaboradores initialItems={items} isAdmin={isAdmin} />;
+  return <ChatColaboradores initialItems={items} isAdmin={isAdmin} csrfToken={csrfToken} />;
 }

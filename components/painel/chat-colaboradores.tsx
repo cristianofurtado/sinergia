@@ -53,9 +53,11 @@ type PlaylistFilter = "all" | "video" | "image" | "text" | "document";
 export function ChatColaboradores({
   initialItems,
   isAdmin,
+  csrfToken,
 }: {
   initialItems: ChatFeedItem[];
   isAdmin: boolean;
+  csrfToken: string;
 }) {
   const router = useRouter();
   const bottomRef = useRef<HTMLDivElement | null>(null);
@@ -141,7 +143,7 @@ export function ChatColaboradores({
     }
     const res = await fetch("/api/files/presign", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", "x-csrf-token": csrfToken },
       body: JSON.stringify({ action: "get", fileId: item.id }),
     });
     const data = (await res.json().catch(() => ({}))) as { downloadUrl?: string; error?: string };
@@ -174,7 +176,7 @@ export function ChatColaboradores({
         const detectedCat = inferCategoryFromUrl(parsed.toString());
         const res = await fetch("/api/admin/files", {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: { "Content-Type": "application/json", "x-csrf-token": csrfToken },
           body: JSON.stringify({
             linkUrl: parsed.toString(),
             category: detectedCat,
@@ -191,7 +193,7 @@ export function ChatColaboradores({
         const derivedTitle = cleanTitle || cleanText.split("\n")[0].slice(0, 80);
         const res = await fetch("/api/admin/files", {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: { "Content-Type": "application/json", "x-csrf-token": csrfToken },
           body: JSON.stringify({ title: derivedTitle, textBody: cleanText }),
         });
         if (!res.ok) {
@@ -233,7 +235,7 @@ export function ChatColaboradores({
 
         const presignRes = await fetch("/api/files/presign", {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: { "Content-Type": "application/json", "x-csrf-token": csrfToken },
           body: JSON.stringify({
             action: "put",
             category,
@@ -245,11 +247,11 @@ export function ChatColaboradores({
         });
         const presignData = (await presignRes.json().catch(() => ({}))) as {
           uploadUrl?: string;
-          r2Key?: string;
+          uploadToken?: string;
           contentType?: string;
           error?: string;
         };
-        if (!presignRes.ok || !presignData.uploadUrl || !presignData.r2Key) {
+        if (!presignRes.ok || !presignData.uploadUrl || !presignData.uploadToken) {
           setErrorMsg(presignData.error ?? `Erro ao preparar envio de ${file.name}`);
           continue;
         }
@@ -267,7 +269,7 @@ export function ChatColaboradores({
 
         const confirmRes = await fetch("/api/files/presign", {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: { "Content-Type": "application/json", "x-csrf-token": csrfToken },
           body: JSON.stringify({
             action: "confirm",
             category,
@@ -276,7 +278,7 @@ export function ChatColaboradores({
             mimeType: presignData.contentType || mimeType,
             sizeBytes: file.size,
             fileName: file.name,
-            r2Key: presignData.r2Key,
+            uploadToken: presignData.uploadToken,
           }),
         });
         if (!confirmRes.ok) {
@@ -297,7 +299,7 @@ export function ChatColaboradores({
     if (!isAdmin) return;
     const res = await fetch("/api/admin/files", {
       method: "PATCH",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", "x-csrf-token": csrfToken },
       body: JSON.stringify({
         id,
         title: editTitle.trim(),
@@ -324,7 +326,10 @@ export function ChatColaboradores({
 
   async function handleDelete(id: string) {
     if (!isAdmin || !window.confirm("Remover esta mensagem/arquivo do grupo?")) return;
-    const res = await fetch(`/api/admin/files?id=${encodeURIComponent(id)}`, { method: "DELETE" });
+    const res = await fetch(`/api/admin/files?id=${encodeURIComponent(id)}`, {
+      method: "DELETE",
+      headers: { "x-csrf-token": csrfToken },
+    });
     if (res.ok) {
       setItems((prev) => prev.filter((item) => item.id !== id));
     }

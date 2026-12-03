@@ -5,15 +5,19 @@ import { getDb } from "@/db";
 import { users } from "@/db/schema";
 import { getRequiredEnv } from "@/lib/env";
 import {
-  SESSION_COOKIE_NAME,
+  HOST_OAUTH_COOKIE_NAME,
+  IDLE_TTL_MS,
+  OAUTH_COOKIE_NAME,
+  SESSION_TTL_MS,
   createUserSession,
+  getAuthCookieNames,
   isAdminEmail,
   logAudit,
   verifySignedPayload,
   type UserRole,
 } from "@/lib/auth";
-
-const OAUTH_COOKIE = "ep_oauth_state";
+import { logSecurityEvent } from "@/lib/logger";
+import { getCanonicalOrigin, getRequestIp, isHttpsRequest } from "@/lib/security";
 
 interface GoogleTokenResponse {
   access_token?: string;
@@ -26,19 +30,66 @@ interface GoogleUserInfo {
   picture?: string;
 }
 
+function redirectWithClearedOauth(url: URL, https: boolean) {
+  const res = NextResponse.redirect(url);
+  res.cookies.delete(OAUTH_COOKIE_NAME);
+  if (https) {
+    res.cookies.set(HOST_OAUTH_COOKIE_NAME, "", {
+      httpOnly: true,
+      secure: true,
+      sameSite: "lax",
+      path: "/",
+      maxAge: 0,
+    });
+  }
+  return res;
+}
+
 export async function GET(request: NextRequest) {
-  const { searchParams, origin } = request.nextUrl;
+  const origin = getCanonicalOrigin(request);
+  const https = isHttpsRequest(request);
+  const cookieNames = getAuthCookieNames(https);
+  const ip = getRequestIp(request);
+  const userAgent = request.headers.get("user-agent");
+
+  const { searchParams } = request.nextUrl;
   const code = searchParams.get("code");
   const state = searchParams.get("state");
-  const oauthCookie = request.cookies.get(OAUTH_COOKIE)?.value;
+  const oauthCookie = https
+    ? request.cookies.get(HOST_OAUTH_COOKIE_NAME)?.value
+    : request.cookies.get(HOST_OAUTH_COOKIE_NAME)?.value ?? request.cookies.get(OAUTH_COOKIE_NAME)?.value;
 
   if (!code || !state || !oauthCookie) {
-    return NextResponse.redirect(new URL("/login?error=oauth_state", origin));
+    logSecurityEvent({
+      level: "warn",
+      event: "auth.login.failure",
+      ip,
+      userAgent,
+      metadata: { reason: "missing_oauth_state" },
+    });
+    return redirectWithClearedOauth(new URL("/login?error=oauth_state", origin), https);
   }
 
-  const parsedCookie = verifySignedPayload<{ state: string; codeVerifier: string }>(oauthCookie);
-  if (!parsedCookie || parsedCookie.state !== state) {
-    return NextResponse.redirect(new URL("/login?error=oauth_mismatch", origin));
+  const parsedCookie = verifySignedPayload<{
+    state: string;
+    codeVerifier: string;
+    reauth?: boolean;
+    iat?: number;
+  }>(oauthCookie);
+
+  if (
+    !parsedCookie ||
+    parsedCookie.state !== state ||
+    (typeof parsedCookie.iat === "number" && Date.now() - parsedCookie.iat > 10 * 60 * 1000)
+  ) {
+    logSecurityEvent({
+      level: "warn",
+      event: "auth.login.failure",
+      ip,
+      userAgent,
+      metadata: { reason: "oauth_state_mismatch_or_expired" },
+    });
+    return redirectWithClearedOauth(new URL("/login?error=oauth_mismatch", origin), https);
   }
 
   try {
@@ -57,27 +108,50 @@ export async function GET(request: NextRequest) {
         grant_type: "authorization_code",
         code_verifier: parsedCookie.codeVerifier,
       }),
+      signal: AbortSignal.timeout(8000),
     });
 
     if (!tokenRes.ok) {
-      return NextResponse.redirect(new URL("/login?error=token_exchange", origin));
+      logSecurityEvent({
+        level: "warn",
+        event: "auth.login.failure",
+        ip,
+        userAgent,
+        metadata: { reason: "token_exchange_failed", status: tokenRes.status },
+      });
+      return redirectWithClearedOauth(new URL("/login?error=token_exchange", origin), https);
     }
 
     const tokenData = (await tokenRes.json()) as GoogleTokenResponse;
     if (!tokenData.access_token) {
-      return NextResponse.redirect(new URL("/login?error=no_access_token", origin));
+      return redirectWithClearedOauth(new URL("/login?error=no_access_token", origin), https);
     }
 
     const userRes = await fetch("https://openidconnect.googleapis.com/v1/userinfo", {
       headers: { Authorization: `Bearer ${tokenData.access_token}` },
+      signal: AbortSignal.timeout(8000),
     });
     if (!userRes.ok) {
-      return NextResponse.redirect(new URL("/login?error=userinfo", origin));
+      logSecurityEvent({
+        level: "warn",
+        event: "auth.login.failure",
+        ip,
+        userAgent,
+        metadata: { reason: "userinfo_failed", status: userRes.status },
+      });
+      return redirectWithClearedOauth(new URL("/login?error=userinfo", origin), https);
     }
 
     const profile = (await userRes.json()) as GoogleUserInfo;
     if (!profile.email || profile.email_verified !== true) {
-      return NextResponse.redirect(new URL("/login?error=email_unverified", origin));
+      logSecurityEvent({
+        level: "warn",
+        event: "auth.login.failure",
+        ip,
+        userAgent,
+        metadata: { reason: "email_unverified" },
+      });
+      return redirectWithClearedOauth(new URL("/login?error=email_unverified", origin), https);
     }
 
     const email = profile.email.trim().toLowerCase();
@@ -94,7 +168,7 @@ export async function GET(request: NextRequest) {
       await db
         .update(users)
         .set({
-          name: profile.name?.trim() || existing[0].name,
+          name: profile.name?.trim().slice(0, 120) || existing[0].name,
           avatarUrl: profile.picture ?? existing[0].avatarUrl,
           updatedAt: nowIso,
         })
@@ -105,7 +179,7 @@ export async function GET(request: NextRequest) {
       await db.insert(users).values({
         id: userId,
         email,
-        name: profile.name?.trim() || email.split("@")[0],
+        name: profile.name?.trim().slice(0, 120) || email.split("@")[0],
         avatarUrl: profile.picture ?? null,
         role,
         createdAt: nowIso,
@@ -119,19 +193,18 @@ export async function GET(request: NextRequest) {
         action: "login_failed",
         targetType: "user",
         targetId: userId,
-        metadata: { reason: "blocked" },
+        metadata: { reason: "blocked", ip },
       });
-      const denied = NextResponse.redirect(new URL("/login?error=blocked", origin));
-      denied.cookies.delete(OAUTH_COOKIE);
-      return denied;
+      return redirectWithClearedOauth(new URL("/login?error=blocked", origin), https);
     }
 
-    const { token, expiresAt } = await createUserSession(userId);
+    const { token, expiresAt, idleCookieValue } = await createUserSession(userId);
     await logAudit({
       actorId: userId,
       action: "login",
       targetType: "session",
       targetId: userId,
+      metadata: { ip, reauth: Boolean(parsedCookie.reauth) },
     });
 
     const destination =
@@ -141,18 +214,31 @@ export async function GET(request: NextRequest) {
           ? "/painel"
           : "/aguardando-aprovacao";
 
-    const response = NextResponse.redirect(new URL(destination, origin));
-    response.cookies.delete(OAUTH_COOKIE);
-    response.cookies.set(SESSION_COOKIE_NAME, token, {
+    const response = redirectWithClearedOauth(new URL(destination, origin), https);
+    response.cookies.set(cookieNames.session, token, {
       httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
+      secure: https,
       sameSite: "lax",
       path: "/",
       expires: expiresAt,
+      maxAge: Math.floor(SESSION_TTL_MS / 1000),
+    });
+    response.cookies.set(cookieNames.idle, idleCookieValue, {
+      httpOnly: true,
+      secure: https,
+      sameSite: "lax",
+      path: "/",
+      maxAge: Math.floor(IDLE_TTL_MS / 1000),
     });
     return response;
   } catch (err) {
-    console.error("[auth/callback/google] erro:", err instanceof Error ? err.message : err);
-    return NextResponse.redirect(new URL("/login?error=internal", origin));
+    logSecurityEvent({
+      level: "error",
+      event: "auth.login.error",
+      ip,
+      userAgent,
+      metadata: { message: err instanceof Error ? err.message : "unknown" },
+    });
+    return redirectWithClearedOauth(new URL("/login?error=internal", origin), https);
   }
 }
