@@ -46,7 +46,7 @@ test.describe("Agent Readiness", () => {
   test("Homepage JSON-LD is valid with Organization, Service, contactPoint and knowsAbout", async ({ request }) => {
     const res = await request.get("/", { headers: { Accept: "text/html" } });
     const html = await res.text();
-    const match = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+    const match = html.match(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/);
     expect(match).not.toBeNull();
 
     const jsonLd = JSON.parse(match![1]);
