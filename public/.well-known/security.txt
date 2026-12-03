@@ -1,0 +1,6 @@
+Contact: https://energiaprospectar.com.br/contato
+Contact: tel:+55-71-98782-2230
+Expires: 2027-12-03T00:00:00.000Z
+Preferred-Languages: pt-BR, pt, en
+Canonical: https://energiaprospectar.com.br/.well-known/security.txt
+Policy: https://energiaprospectar.com.br/privacidade

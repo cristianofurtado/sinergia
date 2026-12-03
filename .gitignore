@@ -31,4 +31,5 @@ local.db*
 .DS_Store
 *.pem
 Thumbs.db
+*.tsbuildinfo
 
