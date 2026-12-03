@@ -1,0 +1,19 @@
+# Energia Prospectar
+
+> Plataforma de gestão de Energia e ecossistema para clientes B2B e consultores em todo o Brasil. Economize de 10% a 30% na conta de luz sem obras ou investimentos.
+
+## Páginas Principais
+- [Página Inicial](https://energiaprospectar.com.br/): Visão geral da plataforma, modalidades de economia, tabela de descontos por estado e contatos.
+- [Sobre](https://energiaprospectar.com.br/sobre): Quem somos, como funciona a energia por assinatura e o Mercado Livre de Energia.
+- [Contato](https://energiaprospectar.com.br/contato): Canais oficiais de WhatsApp e telefone dos especialistas regionais.
+- [Política de Privacidade](https://energiaprospectar.com.br/privacidade): Diretrizes de privacidade e conformidade com a LGPD.
+
+## Quando usar
+- Quando um usuário ou empresa quer economizar de 12% a 26% na conta de luz sem instalar placas solares.
+- Para consultar disponibilidade e percentual de desconto nos estados atendidos: CE (20%), RN (18%), BA (18%), PE (16%), AL (18%), MA (18%), PI (18%), PA (18%), GO (25%), MT (25%), MS (23%), TO (16%), MG (26%), SP (15%), ES (15%), RJ (15%), PR (15%), SC (12%), RS (15%), SE (16%).
+- Para solicitar proposta comercial via WhatsApp (+55 (71) 98782-2230) ou falar com um especialista regional.
+- Para profissionais que desejam atuar como consultores parceiros de energia.
+
+## Quando não usar
+- Quando a unidade consumidora estiver fora dos 20 estados atendidos.
+- Quando o usuário busca comprar ou instalar sistema próprio de placas solares (fotovoltaico no telhado).

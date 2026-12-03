@@ -1,0 +1,36 @@
+HTTP/1.1 308 Permanent Redirect
+Date: Thu, 03 Dec 2026 14:56:01 GMT
+Content-Type: text/plain
+Connection: keep-alive
+Location: https://energiaprospectar.com.br/
+Refresh: 0;url=https://energiaprospectar.com.br/
+server: cloudflare
+cf-cache-status: DYNAMIC
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=m571xbyMRL%2B4Djq%2FsXTTJ5bdItTJcVthzceipH%2BRc5fsx4xjBwOddn%2BI1TZF3D7cXs2%2Bu2PwvM5nMdjNinPjxwrJ89JE%2BaXW42iOhjndgvKuO5%2Bdy4swQ%2FLJrgBduGx1JvZhKcUsCgvS2W8%3D"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+CF-RAY: a6436a66bbf955ed-GRU
+alt-svc: h3=":443"; ma=86400
+
+HTTP/1.1 200 OK
+Date: Thu, 03 Dec 2026 14:56:01 GMT
+Content-Type: text/html; charset=utf-8
+Connection: keep-alive
+Accept-Ranges: bytes
+access-control-allow-origin: *
+Age: 1189766
+Cache-Control: public, max-age=0, must-revalidate
+content-disposition: inline
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+strict-transport-security: max-age=63072000
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+x-matched-path: /
+x-nextjs-prerender: 1
+x-nextjs-stale-time: 300
+x-vercel-cache: HIT
+x-vercel-id: gru1::2xtvn-1796309761239-c163d4d42e3d
+cf-cache-status: DYNAMIC
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=4KpmF2IV2SPgYYN0uHXu0maF0N2BM57iTlIZ73NuFX%2FFcqav7b4EK8ySmP1o26mYtafmgZLI3ElTyf6f4yEBNN0IumdSIKYqlHIOpyC2ost2ABGkCOSg523rstrN601u80fAyefXQj2OqlY%3D"}]}
+CF-RAY: a6436a67a8b6c0c5-GRU
+alt-svc: h3=":443"; ma=86400
+

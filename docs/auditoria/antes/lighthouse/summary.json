@@ -1,0 +1,624 @@
+{
+  "home-mobile": {
+    "scores": {
+      "performance": 67,
+      "accessibility": 97,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "FCP": "1.1 s",
+      "LCP": "1.1 s",
+      "TBT": "4,990 ms",
+      "CLS": "0",
+      "SI": "4.5 s"
+    },
+    "failing": [
+      {
+        "id": "first-contentful-paint",
+        "score": 0.99,
+        "title": "First Contentful Paint",
+        "displayValue": "1.1 s"
+      },
+      {
+        "id": "speed-index",
+        "score": 0.71,
+        "title": "Speed Index",
+        "displayValue": "4.5 s"
+      },
+      {
+        "id": "total-blocking-time",
+        "score": 0,
+        "title": "Total Blocking Time",
+        "displayValue": "4,990 ms"
+      },
+      {
+        "id": "max-potential-fid",
+        "score": 0,
+        "title": "Max Potential First Input Delay",
+        "displayValue": "3,860 ms"
+      },
+      {
+        "id": "interactive",
+        "score": 0.55,
+        "title": "Time to Interactive",
+        "displayValue": "6.8 s"
+      },
+      {
+        "id": "mainthread-work-breakdown",
+        "score": 0,
+        "title": "Minimize main-thread work",
+        "displayValue": "7.8 s"
+      },
+      {
+        "id": "color-contrast",
+        "score": 0,
+        "title": "Background and foreground colors do not have a sufficient contrast ratio."
+      },
+      {
+        "id": "unused-javascript",
+        "score": 0.5,
+        "title": "Reduce unused JavaScript",
+        "displayValue": "Est savings of 29 KiB"
+      },
+      {
+        "id": "bf-cache",
+        "score": 0,
+        "title": "Page prevented back/forward cache restoration",
+        "displayValue": "1 failure reason"
+      },
+      {
+        "id": "cache-insight",
+        "score": 0.5,
+        "title": "Use efficient cache lifetimes",
+        "displayValue": "Est savings of 4 KiB"
+      },
+      {
+        "id": "image-delivery-insight",
+        "score": 0.5,
+        "title": "Improve image delivery",
+        "displayValue": "Est savings of 15 KiB"
+      },
+      {
+        "id": "legacy-javascript-insight",
+        "score": 0.5,
+        "title": "Legacy JavaScript",
+        "displayValue": "Est savings of 24 KiB"
+      },
+      {
+        "id": "network-dependency-tree-insight",
+        "score": 0,
+        "title": "Network dependency tree"
+      },
+      {
+        "id": "render-blocking-insight",
+        "score": 0,
+        "title": "Render-blocking requests",
+        "displayValue": "Est savings of 100 ms"
+      }
+    ]
+  },
+  "sobre-mobile": {
+    "scores": {
+      "performance": 95,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "FCP": "2.0 s",
+      "LCP": "2.0 s",
+      "TBT": "190 ms",
+      "CLS": "0",
+      "SI": "2.2 s"
+    },
+    "failing": [
+      {
+        "id": "first-contentful-paint",
+        "score": 0.84,
+        "title": "First Contentful Paint",
+        "displayValue": "2.0 s"
+      },
+      {
+        "id": "largest-contentful-paint",
+        "score": 0.97,
+        "title": "Largest Contentful Paint",
+        "displayValue": "2.0 s"
+      },
+      {
+        "id": "speed-index",
+        "score": 0.99,
+        "title": "Speed Index",
+        "displayValue": "2.2 s"
+      },
+      {
+        "id": "total-blocking-time",
+        "score": 0.91,
+        "title": "Total Blocking Time",
+        "displayValue": "190 ms"
+      },
+      {
+        "id": "max-potential-fid",
+        "score": 0.53,
+        "title": "Max Potential First Input Delay",
+        "displayValue": "240 ms"
+      },
+      {
+        "id": "interactive",
+        "score": 0.96,
+        "title": "Time to Interactive",
+        "displayValue": "3.0 s"
+      },
+      {
+        "id": "unused-javascript",
+        "score": 0,
+        "title": "Reduce unused JavaScript",
+        "displayValue": "Est savings of 30 KiB"
+      },
+      {
+        "id": "cache-insight",
+        "score": 0.5,
+        "title": "Use efficient cache lifetimes",
+        "displayValue": "Est savings of 4 KiB"
+      },
+      {
+        "id": "legacy-javascript-insight",
+        "score": 0.5,
+        "title": "Legacy JavaScript",
+        "displayValue": "Est savings of 24 KiB"
+      },
+      {
+        "id": "network-dependency-tree-insight",
+        "score": 0,
+        "title": "Network dependency tree"
+      },
+      {
+        "id": "render-blocking-insight",
+        "score": 0,
+        "title": "Render-blocking requests",
+        "displayValue": "Est savings of 150 ms"
+      }
+    ]
+  },
+  "contato-mobile": {
+    "scores": {
+      "performance": 81,
+      "accessibility": 95,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "FCP": "1.1 s",
+      "LCP": "1.1 s",
+      "TBT": "800 ms",
+      "CLS": "0",
+      "SI": "1.7 s"
+    },
+    "failing": [
+      {
+        "id": "first-contentful-paint",
+        "score": 0.99,
+        "title": "First Contentful Paint",
+        "displayValue": "1.1 s"
+      },
+      {
+        "id": "total-blocking-time",
+        "score": 0.36,
+        "title": "Total Blocking Time",
+        "displayValue": "800 ms"
+      },
+      {
+        "id": "max-potential-fid",
+        "score": 0.01,
+        "title": "Max Potential First Input Delay",
+        "displayValue": "760 ms"
+      },
+      {
+        "id": "interactive",
+        "score": 0.89,
+        "title": "Time to Interactive",
+        "displayValue": "3.9 s"
+      },
+      {
+        "id": "mainthread-work-breakdown",
+        "score": 0,
+        "title": "Minimize main-thread work",
+        "displayValue": "2.2 s"
+      },
+      {
+        "id": "link-in-text-block",
+        "score": 0,
+        "title": "Links rely on color to be distinguishable."
+      },
+      {
+        "id": "unused-javascript",
+        "score": 0.5,
+        "title": "Reduce unused JavaScript",
+        "displayValue": "Est savings of 30 KiB"
+      },
+      {
+        "id": "cache-insight",
+        "score": 0.5,
+        "title": "Use efficient cache lifetimes",
+        "displayValue": "Est savings of 4 KiB"
+      },
+      {
+        "id": "legacy-javascript-insight",
+        "score": 0.5,
+        "title": "Legacy JavaScript",
+        "displayValue": "Est savings of 24 KiB"
+      },
+      {
+        "id": "network-dependency-tree-insight",
+        "score": 0,
+        "title": "Network dependency tree"
+      },
+      {
+        "id": "render-blocking-insight",
+        "score": 0.5,
+        "title": "Render-blocking requests"
+      }
+    ]
+  },
+  "privacidade-mobile": {
+    "scores": {
+      "performance": 93,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "FCP": "1.0 s",
+      "LCP": "1.0 s",
+      "TBT": "330 ms",
+      "CLS": "0",
+      "SI": "1.3 s"
+    },
+    "failing": [
+      {
+        "id": "total-blocking-time",
+        "score": 0.76,
+        "title": "Total Blocking Time",
+        "displayValue": "330 ms"
+      },
+      {
+        "id": "max-potential-fid",
+        "score": 0.37,
+        "title": "Max Potential First Input Delay",
+        "displayValue": "300 ms"
+      },
+      {
+        "id": "interactive",
+        "score": 0.93,
+        "title": "Time to Interactive",
+        "displayValue": "3.4 s"
+      },
+      {
+        "id": "unused-javascript",
+        "score": 0.5,
+        "title": "Reduce unused JavaScript",
+        "displayValue": "Est savings of 55 KiB"
+      },
+      {
+        "id": "cache-insight",
+        "score": 0.5,
+        "title": "Use efficient cache lifetimes",
+        "displayValue": "Est savings of 4 KiB"
+      },
+      {
+        "id": "legacy-javascript-insight",
+        "score": 0.5,
+        "title": "Legacy JavaScript",
+        "displayValue": "Est savings of 24 KiB"
+      },
+      {
+        "id": "network-dependency-tree-insight",
+        "score": 0,
+        "title": "Network dependency tree"
+      },
+      {
+        "id": "render-blocking-insight",
+        "score": 0.5,
+        "title": "Render-blocking requests"
+      }
+    ]
+  },
+  "login-mobile": {
+    "scores": {
+      "performance": 93,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 69
+    },
+    "metrics": {
+      "FCP": "2.0 s",
+      "LCP": "2.8 s",
+      "TBT": "110 ms",
+      "CLS": "0",
+      "SI": "2.3 s"
+    },
+    "failing": [
+      {
+        "id": "first-contentful-paint",
+        "score": 0.83,
+        "title": "First Contentful Paint",
+        "displayValue": "2.0 s"
+      },
+      {
+        "id": "largest-contentful-paint",
+        "score": 0.83,
+        "title": "Largest Contentful Paint",
+        "displayValue": "2.8 s"
+      },
+      {
+        "id": "speed-index",
+        "score": 0.99,
+        "title": "Speed Index",
+        "displayValue": "2.3 s"
+      },
+      {
+        "id": "total-blocking-time",
+        "score": 0.97,
+        "title": "Total Blocking Time",
+        "displayValue": "110 ms"
+      },
+      {
+        "id": "max-potential-fid",
+        "score": 0.54,
+        "title": "Max Potential First Input Delay",
+        "displayValue": "240 ms"
+      },
+      {
+        "id": "interactive",
+        "score": 0.94,
+        "title": "Time to Interactive",
+        "displayValue": "3.2 s"
+      },
+      {
+        "id": "unused-javascript",
+        "score": 0,
+        "title": "Reduce unused JavaScript",
+        "displayValue": "Est savings of 27 KiB"
+      },
+      {
+        "id": "is-crawlable",
+        "score": 0,
+        "title": "Page is blocked from indexing"
+      },
+      {
+        "id": "cache-insight",
+        "score": 0.5,
+        "title": "Use efficient cache lifetimes",
+        "displayValue": "Est savings of 4 KiB"
+      },
+      {
+        "id": "image-delivery-insight",
+        "score": 0,
+        "title": "Improve image delivery",
+        "displayValue": "Est savings of 12 KiB"
+      },
+      {
+        "id": "lcp-discovery-insight",
+        "score": 0,
+        "title": "LCP request discovery"
+      },
+      {
+        "id": "legacy-javascript-insight",
+        "score": 0.5,
+        "title": "Legacy JavaScript",
+        "displayValue": "Est savings of 24 KiB"
+      },
+      {
+        "id": "network-dependency-tree-insight",
+        "score": 0,
+        "title": "Network dependency tree"
+      },
+      {
+        "id": "render-blocking-insight",
+        "score": 0,
+        "title": "Render-blocking requests",
+        "displayValue": "Est savings of 130 ms"
+      }
+    ]
+  },
+  "logos-mobile": {
+    "scores": {
+      "performance": 91,
+      "accessibility": 93,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "FCP": "1.5 s",
+      "LCP": "1.5 s",
+      "TBT": "370 ms",
+      "CLS": "0",
+      "SI": "2.3 s"
+    },
+    "failing": [
+      {
+        "id": "first-contentful-paint",
+        "score": 0.96,
+        "title": "First Contentful Paint",
+        "displayValue": "1.5 s"
+      },
+      {
+        "id": "speed-index",
+        "score": 0.98,
+        "title": "Speed Index",
+        "displayValue": "2.3 s"
+      },
+      {
+        "id": "total-blocking-time",
+        "score": 0.71,
+        "title": "Total Blocking Time",
+        "displayValue": "370 ms"
+      },
+      {
+        "id": "max-potential-fid",
+        "score": 0.02,
+        "title": "Max Potential First Input Delay",
+        "displayValue": "670 ms"
+      },
+      {
+        "id": "interactive",
+        "score": 0.49,
+        "title": "Time to Interactive",
+        "displayValue": "7.4 s"
+      },
+      {
+        "id": "mainthread-work-breakdown",
+        "score": 0,
+        "title": "Minimize main-thread work",
+        "displayValue": "3.5 s"
+      },
+      {
+        "id": "unsized-images",
+        "score": 0.5,
+        "title": "Image elements do not have explicit `width` and `height`"
+      },
+      {
+        "id": "color-contrast",
+        "score": 0,
+        "title": "Background and foreground colors do not have a sufficient contrast ratio."
+      },
+      {
+        "id": "landmark-one-main",
+        "score": 0,
+        "title": "Document does not have a main landmark."
+      },
+      {
+        "id": "unused-javascript",
+        "score": 0.5,
+        "title": "Reduce unused JavaScript",
+        "displayValue": "Est savings of 30 KiB"
+      },
+      {
+        "id": "bf-cache",
+        "score": 0,
+        "title": "Page prevented back/forward cache restoration",
+        "displayValue": "1 failure reason"
+      },
+      {
+        "id": "cache-insight",
+        "score": 0.5,
+        "title": "Use efficient cache lifetimes",
+        "displayValue": "Est savings of 4 KiB"
+      },
+      {
+        "id": "image-delivery-insight",
+        "score": 0.5,
+        "title": "Improve image delivery",
+        "displayValue": "Est savings of 1,356 KiB"
+      },
+      {
+        "id": "legacy-javascript-insight",
+        "score": 0.5,
+        "title": "Legacy JavaScript",
+        "displayValue": "Est savings of 24 KiB"
+      },
+      {
+        "id": "network-dependency-tree-insight",
+        "score": 0,
+        "title": "Network dependency tree"
+      },
+      {
+        "id": "render-blocking-insight",
+        "score": 0.5,
+        "title": "Render-blocking requests"
+      }
+    ]
+  },
+  "home-desktop": {
+    "scores": {
+      "performance": 68,
+      "accessibility": 97,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "FCP": "0.6 s",
+      "LCP": "0.6 s",
+      "TBT": "1,130 ms",
+      "CLS": "0",
+      "SI": "1.7 s"
+    },
+    "failing": [
+      {
+        "id": "first-contentful-paint",
+        "score": 0.98,
+        "title": "First Contentful Paint",
+        "displayValue": "0.6 s"
+      },
+      {
+        "id": "largest-contentful-paint",
+        "score": 0.99,
+        "title": "Largest Contentful Paint",
+        "displayValue": "0.6 s"
+      },
+      {
+        "id": "speed-index",
+        "score": 0.76,
+        "title": "Speed Index",
+        "displayValue": "1.7 s"
+      },
+      {
+        "id": "total-blocking-time",
+        "score": 0.03,
+        "title": "Total Blocking Time",
+        "displayValue": "1,130 ms"
+      },
+      {
+        "id": "max-potential-fid",
+        "score": 0,
+        "title": "Max Potential First Input Delay",
+        "displayValue": "1,100 ms"
+      },
+      {
+        "id": "interactive",
+        "score": 0.96,
+        "title": "Time to Interactive",
+        "displayValue": "2.0 s"
+      },
+      {
+        "id": "mainthread-work-breakdown",
+        "score": 0,
+        "title": "Minimize main-thread work",
+        "displayValue": "2.3 s"
+      },
+      {
+        "id": "color-contrast",
+        "score": 0,
+        "title": "Background and foreground colors do not have a sufficient contrast ratio."
+      },
+      {
+        "id": "cache-insight",
+        "score": 0.5,
+        "title": "Use efficient cache lifetimes",
+        "displayValue": "Est savings of 4 KiB"
+      },
+      {
+        "id": "image-delivery-insight",
+        "score": 0.5,
+        "title": "Improve image delivery",
+        "displayValue": "Est savings of 7 KiB"
+      },
+      {
+        "id": "legacy-javascript-insight",
+        "score": 0.5,
+        "title": "Legacy JavaScript",
+        "displayValue": "Est savings of 24 KiB"
+      },
+      {
+        "id": "network-dependency-tree-insight",
+        "score": 0,
+        "title": "Network dependency tree"
+      },
+      {
+        "id": "render-blocking-insight",
+        "score": 0.5,
+        "title": "Render-blocking requests"
+      }
+    ]
+  }
+}

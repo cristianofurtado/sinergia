@@ -1,0 +1,16 @@
+User-Agent: *
+Allow: /
+
+User-Agent: ChatGPT-User
+Allow: /
+
+User-Agent: OAI-SearchBot
+Allow: /
+
+User-Agent: Claude-User
+Allow: /
+
+User-Agent: PerplexityBot
+Allow: /
+
+Sitemap: https://energiaprospectar.com.br/sitemap.xml

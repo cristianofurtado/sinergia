@@ -1,0 +1,40 @@
+[
+	{
+		"id": "18191717276",
+		"tbs_sha256": "d88600354b412714867b326f78c5988d60ab8c734b562532910b082c588e0916",
+		"cert_sha256": "a5a5430be625e78afa4f218d1a3f07ad7c97c61c8c581b06e3300b75633683b5",
+		"dns_names": [
+			"energiaprospectar.com.br"
+		],
+		"pubkey_sha256": "b66ab6484f97a97daebb9d74364a574d58ae5c65328fbff189dc8d5ab9b9c995",
+		"not_before": "2026-11-05T15:08:33Z",
+		"not_after": "2027-02-03T15:08:32Z",
+		"revoked": false
+	},
+	{
+		"id": "18191742925",
+		"tbs_sha256": "95343b2a7fbea90d52b1a01d8dac9c6ff3572fe22689e0fb728990a8b58124fa",
+		"cert_sha256": "714d4a1c1745a6467ac196737bbf97b5ea64d24fb5f4c79138bc3c73447f7da3",
+		"dns_names": [
+			"*.energiaprospectar.com.br",
+			"energiaprospectar.com.br"
+		],
+		"pubkey_sha256": "729f3cde0bddccd872a8509512e1fb00143defdf71143c28f71efed891c0731a",
+		"not_before": "2026-11-05T15:58:56Z",
+		"not_after": "2027-02-03T16:06:43Z",
+		"revoked": false
+	},
+	{
+		"id": "18191757469",
+		"tbs_sha256": "832599a8b9f7b9c858c5940ca77aecc85a64ce8b074f50bfc00c6fa04d6361bc",
+		"cert_sha256": "e2bf452bb4737e4e92debf3cae11cb0b749c08d314a6db42a2d0fc8feba65990",
+		"dns_names": [
+			"*.energiaprospectar.com.br",
+			"energiaprospectar.com.br"
+		],
+		"pubkey_sha256": "5526d08fc0c0f39b05e0d69de97dd0e8f0a0ec4fa3c0633bcae742636b5a4a17",
+		"not_before": "2026-11-05T15:11:25Z",
+		"not_after": "2027-02-03T15:11:24Z",
+		"revoked": false
+	}
+]

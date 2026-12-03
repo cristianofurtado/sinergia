@@ -1,0 +1,120 @@
+{
+  "home-mobile": {
+    "scores": {
+      "performance": 98,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "FCP": "1.3 s",
+      "LCP": "1.3 s",
+      "TBT": "140 ms",
+      "CLS": "0",
+      "SI": "1.3 s"
+    },
+    "failingA11ySeoBp": []
+  },
+  "sobre-mobile": {
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "FCP": "0.8 s",
+      "LCP": "0.8 s",
+      "TBT": "40 ms",
+      "CLS": "0",
+      "SI": "0.8 s"
+    },
+    "failingA11ySeoBp": []
+  },
+  "contato-mobile": {
+    "scores": {
+      "performance": 78,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "FCP": "0.8 s",
+      "LCP": "0.8 s",
+      "TBT": "1,010 ms",
+      "CLS": "0",
+      "SI": "1.7 s"
+    },
+    "failingA11ySeoBp": []
+  },
+  "privacidade-mobile": {
+    "scores": {
+      "performance": 94,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "FCP": "0.8 s",
+      "LCP": "0.8 s",
+      "TBT": "280 ms",
+      "CLS": "0",
+      "SI": "0.8 s"
+    },
+    "failingA11ySeoBp": []
+  },
+  "login-mobile": {
+    "scores": {
+      "performance": 98,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 69
+    },
+    "metrics": {
+      "FCP": "0.8 s",
+      "LCP": "2.1 s",
+      "TBT": "150 ms",
+      "CLS": "0",
+      "SI": "1.0 s"
+    },
+    "failingA11ySeoBp": [
+      {
+        "id": "is-crawlable",
+        "score": 0,
+        "title": "Page is blocked from indexing"
+      }
+    ]
+  },
+  "logos-mobile": {
+    "scores": {
+      "performance": 97,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "FCP": "1.1 s",
+      "LCP": "1.1 s",
+      "TBT": "210 ms",
+      "CLS": "0.013",
+      "SI": "1.1 s"
+    },
+    "failingA11ySeoBp": []
+  },
+  "home-desktop": {
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "FCP": "0.4 s",
+      "LCP": "0.4 s",
+      "TBT": "0 ms",
+      "CLS": "0",
+      "SI": "0.5 s"
+    },
+    "failingA11ySeoBp": []
+  }
+}

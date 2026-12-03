@@ -1,0 +1,62 @@
+{
+  "results": [
+    {
+      "canonical": {
+        "task": {
+          "url": "energiaprospectar.com.br"
+        },
+        "page": {
+          "url": "energiaprospectar.com.br"
+        }
+      },
+      "task": {
+        "visibility": "public",
+        "method": "manual",
+        "domain": "energiaprospectar.com.br",
+        "apexDomain": "energiaprospectar.com.br",
+        "time": "2026-12-03T14:40:08.140Z",
+        "uuid": "01a23c59-1291-718f-a588-0f0629788234",
+        "url": "https://energiaprospectar.com.br/"
+      },
+      "stats": {
+        "uniqIPs": 1,
+        "uniqCountries": 1,
+        "dataLength": 984934,
+        "encodedDataLength": 432147,
+        "requests": 21
+      },
+      "page": {
+        "server": "cloudflare",
+        "ip": "172.67.192.250",
+        "apexDomainAgeDays": 23,
+        "language": "pt",
+        "mimeType": "text/html",
+        "title": "Energia Prospectar | Assine sua Energia, Mercado Livre & Gestão Inteligente",
+        "url": "https://energiaprospectar.com.br/",
+        "tlsValidDays": 89,
+        "tlsAgeDays": 27,
+        "domainAgeDays": 23,
+        "tlsValidFrom": "2026-11-05T15:11:25.000Z",
+        "domain": "energiaprospectar.com.br",
+        "apexDomain": "energiaprospectar.com.br",
+        "asnname": "CLOUDFLARENET - Cloudflare, Inc., US",
+        "asn": "AS13335",
+        "tlsIssuer": "YE2",
+        "status": "200"
+      },
+      "labels": [],
+      "_id": "01a23c59-1291-718f-a588-0f0629788234",
+      "_score": null,
+      "sort": [
+        1796308808140,
+        "01a23c59-1291-718f-a588-0f0629788234"
+      ],
+      "result": "https://urlscan.io/api/v1/result/01a23c59-1291-718f-a588-0f0629788234/",
+      "screenshot": "https://urlscan.io/screenshots/01a23c59-1291-718f-a588-0f0629788234.png"
+    }
+  ],
+  "total": 1,
+  "took": 1075,
+  "has_more": false,
+  "search_date_limit_days": 30
+}
