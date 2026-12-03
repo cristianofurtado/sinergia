@@ -36,6 +36,7 @@ export default async function LoginPage({
             alt="Grupo Energia Prospectar"
             width={240}
             height={240}
+            sizes="(max-width: 640px) 208px, 240px"
             priority
             className="w-52 h-52 sm:w-60 sm:h-60 object-contain drop-shadow-sm"
           />

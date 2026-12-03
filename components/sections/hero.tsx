@@ -188,8 +188,8 @@ export function Hero() {
                         alt="Grupo Energia Prospectar"
                         width={130}
                         height={40}
+                        sizes="130px"
                         className="h-6 sm:h-7 w-auto object-contain"
-                        priority
                       />
                       <FileText className="w-3.5 h-3.5 text-slate-500" aria-hidden="true" />
                     </div>

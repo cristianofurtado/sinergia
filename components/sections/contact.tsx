@@ -1,5 +1,3 @@
-"use client";
-
 import React from "react";
 import Image from "next/image";
 import {
@@ -9,45 +7,10 @@ import {
   Users,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { TEAM_MEMBERS } from "@/lib/site-content";
 
 export function Contact() {
-  const teamMembers = [
-    {
-      name: "Cristiano Furtado",
-      photo: "/cristiano-furtado.jpg",
-      phoneRaw: "5571987822230",
-      phoneDisplay: "+55 (71) 98782-2230",
-      region: "Bahia & Região Nordeste",
-    },
-    {
-      name: "Renata Cereser",
-      photo: "/renata-cereser.jpg",
-      phoneRaw: "5511972274060",
-      phoneDisplay: "+55 (11) 97227-4060",
-      region: "São Paulo & Região Sudeste",
-    },
-    {
-      name: "Dani Fritzen",
-      photo: "/dani-fritzen.jpg",
-      phoneRaw: "5551980584545",
-      phoneDisplay: "+55 (51) 98058-4545",
-      region: "Rio Grande do Sul & Região Sul",
-    },
-    {
-      name: "Eliene Matos",
-      photo: "/eliene-matos.jpg",
-      phoneRaw: "5511966413480",
-      phoneDisplay: "+55 (11) 96641-3480",
-      region: "São Paulo & Região Sudeste",
-    },
-    {
-      name: "Cleunes Lavratti",
-      photo: "/cleunes-lavratti.jpg",
-      phoneRaw: "5565996097884",
-      phoneDisplay: "+55 (65) 99609-7884",
-      region: "Mato Grosso & Centro-Oeste",
-    },
-  ];
+  const teamMembers = TEAM_MEMBERS;
 
   return (
     <section

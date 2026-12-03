@@ -101,6 +101,7 @@ export function Simulator() {
               alt="Grupo Energia Prospectar"
               width={64}
               height={64}
+              sizes="(max-width: 640px) 56px, 64px"
               className="h-14 w-14 sm:h-16 sm:w-16 object-contain shrink-0 mx-auto sm:mx-0"
             />
             <div className="text-center sm:text-left space-y-1">

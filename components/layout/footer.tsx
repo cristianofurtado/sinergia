@@ -18,6 +18,7 @@ export function Footer() {
                 alt="Grupo Energia Prospectar"
                 width={194}
                 height={60}
+                sizes="(max-width: 640px) 143px, 155px"
                 className="h-11 sm:h-12 w-auto object-contain"
               />
             </Link>

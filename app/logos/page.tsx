@@ -66,7 +66,7 @@ export default function LogosPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 py-12 px-4 sm:px-6 lg:px-8">
+    <main className="min-h-screen bg-slate-50 text-slate-900 py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-6xl mx-auto space-y-10">
         {/* Header */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-6 border-b border-slate-200">
@@ -138,9 +138,12 @@ export default function LogosPage() {
               <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
                 Modo Horizontal (Fundo Claro)
               </span>
-              <img
+              <Image
                 src="/logo-horizontal.png"
                 alt="Grupo Energia Prospectar Horizontal"
+                width={258}
+                height={80}
+                sizes="258px"
                 className="max-h-20 w-auto object-contain"
               />
             </div>
@@ -148,9 +151,12 @@ export default function LogosPage() {
               <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
                 Modo Horizontal (Fundo Escuro)
               </span>
-              <img
+              <Image
                 src="/logo-horizontal-dark.png"
                 alt="Grupo Energia Prospectar Horizontal (Dark)"
+                width={258}
+                height={80}
+                sizes="258px"
                 className="max-h-20 w-auto object-contain"
               />
             </div>
@@ -158,9 +164,12 @@ export default function LogosPage() {
               <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
                 Modo Vertical / Selo (Fundo Claro)
               </span>
-              <img
+              <Image
                 src="/logo-vertical.png"
                 alt="Grupo Energia Prospectar Vertical"
+                width={176}
+                height={176}
+                sizes="176px"
                 className="h-44 w-44 object-contain"
               />
             </div>
@@ -168,9 +177,12 @@ export default function LogosPage() {
               <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
                 Modo Vertical / Selo (Fundo Escuro)
               </span>
-              <img
+              <Image
                 src="/logo-vertical.png"
                 alt="Grupo Energia Prospectar Vertical (Dark)"
+                width={176}
+                height={176}
+                sizes="176px"
                 className="h-44 w-44 object-contain"
               />
             </div>
@@ -283,11 +295,11 @@ export default function LogosPage() {
         <div className="text-center pt-8 border-t border-slate-200 text-xs text-slate-500">
           Arquivos salvos em:{" "}
           <code className="bg-slate-200/80 px-2 py-1 rounded text-slate-800 font-mono">
-            /jogos/Antigravity/Antigravity IDE/sinergia/public/logos/
+            /public/logos/
           </code>
         </div>
       </div>
-    </div>
+    </main>
   );
 }
 

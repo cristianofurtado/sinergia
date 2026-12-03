@@ -68,6 +68,7 @@ export function Header() {
               alt="Grupo Energia Prospectar"
               width={160}
               height={50}
+              sizes="(max-width: 640px) 116px, (max-width: 1024px) 129px, 142px"
               priority
               className="h-9 sm:h-10 lg:h-11 w-auto object-contain transition-opacity hover:opacity-90"
             />
@@ -128,8 +129,7 @@ export function Header() {
       {/* Fullscreen Mobile Menu (Completely Fills Device Screen, Zero Scroll Leak) */}
       {mobileMenuOpen && (
         <div
-          className="fixed inset-0 w-screen h-screen h-[100dvh] z-[9999] bg-white flex flex-col justify-between overflow-hidden touch-none animate-in fade-in zoom-in-95 duration-200"
-          style={{ overscrollBehavior: "none" }}
+          className="fixed inset-0 w-screen h-screen h-[100dvh] z-[9999] bg-white flex flex-col justify-between overflow-hidden touch-none overscroll-none animate-in fade-in zoom-in-95 duration-200"
         >
           {/* Top Bar inside Fullscreen Menu */}
           <div className="flex items-center justify-between px-4 sm:px-6 h-16 border-b border-[#0e526c]/15 bg-white shrink-0">
@@ -143,7 +143,7 @@ export function Header() {
                 alt="Grupo Energia Prospectar"
                 width={145}
                 height={45}
-                priority
+                sizes="116px"
                 className="h-9 w-auto object-contain"
               />
             </Link>
