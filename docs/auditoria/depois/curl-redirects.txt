@@ -1,0 +1,39 @@
+HTTP/1.1 308 Permanent Redirect
+Date: Thu, 03 Dec 2026 15:45:10 GMT
+Content-Type: text/plain
+Connection: keep-alive
+Location: https://energiaprospectar.com.br/
+Refresh: 0;url=https://energiaprospectar.com.br/
+server: cloudflare
+cf-cache-status: DYNAMIC
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=CuDodYFdr1DNaabTDLE%2FDkDHndFMAPfVfup7fE5zemJW0j%2Bb9jg4XyoRGVWTmIgSaKTcbU6hSiG8SfFVugL7tuO747sP%2FJBtO5C%2Bvxf2F9C%2FDSox5pQIIFzbzbKAxdUnULuEpOg%2Fsa7Zi14%3D"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+CF-RAY: a643b26b69ea57e6-GRU
+alt-svc: h3=":443"; ma=86400
+
+HTTP/1.1 200 OK
+Date: Thu, 03 Dec 2026 15:45:11 GMT
+Content-Type: text/html; charset=utf-8
+Connection: keep-alive
+Age: 0
+Cache-Control: private, no-cache, no-store, max-age=0, must-revalidate
+content-security-policy: default-src 'self'; script-src 'self' 'nonce-OTQxODg0M2ItMjQ0NC00MWFmLTk4OTEtYzIzMzg0YThiMzRj' 'strict-dynamic' https://static.cloudflareinsights.com 'sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw=='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.r2.cloudflarestorage.com https://lh3.googleusercontent.com https://drive.google.com; media-src 'self' blob: https://*.r2.cloudflarestorage.com; font-src 'self'; connect-src 'self' https://*.r2.cloudflarestorage.com https://cloudflareinsights.com https://*.cloudflareinsights.com; frame-src 'self' https://www.youtube.com https://player.vimeo.com https://drive.google.com https://docs.google.com https://www.loom.com https://*.r2.cloudflarestorage.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+content-security-policy-report-only: require-trusted-types-for 'script'; trusted-types nextjs nextjs#bundler default
+cross-origin-opener-policy: same-origin
+cross-origin-resource-policy: same-origin
+permissions-policy: accelerometer=(), autoplay=(), camera=(), display-capture=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), usb=(), browsing-topics=()
+referrer-policy: strict-origin-when-cross-origin
+Server: cloudflare
+strict-transport-security: max-age=63072000
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+x-content-type-options: nosniff
+x-frame-options: DENY
+x-matched-path: /
+x-vercel-cache: MISS
+x-vercel-id: gru1::iad1::pt8d6-1796312711059-f9a2ef9016e0
+cf-cache-status: DYNAMIC
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=KGH3XWJA%2FWqxhe4KdwWdqA1ZnlMSuZiowsXUT%2FdKkyc0fmn9jXoOMzv9bl5UpEMlSgurS9HUDdjChq3wCX2c0S7gyMUS%2FCn5Ft0JzyKvd7cWj%2FSxnjBso7c%2BnBS9DYiTlLRPSLD68N1QID8%3D"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+CF-RAY: a643b26be947ae51-GRU
+alt-svc: h3=":443"; ma=86400
+

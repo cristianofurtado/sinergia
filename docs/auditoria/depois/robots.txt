@@ -1,0 +1,41 @@
+User-Agent: *
+Allow: /
+Disallow: /painel
+Disallow: /admin
+Disallow: /login
+Disallow: /aguardando-aprovacao
+Disallow: /api
+
+User-Agent: ChatGPT-User
+Allow: /
+Disallow: /painel
+Disallow: /admin
+Disallow: /login
+Disallow: /aguardando-aprovacao
+Disallow: /api
+
+User-Agent: OAI-SearchBot
+Allow: /
+Disallow: /painel
+Disallow: /admin
+Disallow: /login
+Disallow: /aguardando-aprovacao
+Disallow: /api
+
+User-Agent: Claude-User
+Allow: /
+Disallow: /painel
+Disallow: /admin
+Disallow: /login
+Disallow: /aguardando-aprovacao
+Disallow: /api
+
+User-Agent: PerplexityBot
+Allow: /
+Disallow: /painel
+Disallow: /admin
+Disallow: /login
+Disallow: /aguardando-aprovacao
+Disallow: /api
+
+Sitemap: https://energiaprospectar.com.br/sitemap.xml
