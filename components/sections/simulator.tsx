@@ -107,9 +107,9 @@ export function Simulator() {
             <div className="text-center sm:text-left space-y-1">
               <h2 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-[#0e526c] tracking-tight leading-tight">
                 Tabela de descontos{" "}
-                <span className="text-amber-500">para novos clientes</span>
+                <span className="text-amber-700">para novos clientes</span>
               </h2>
-              <p className="text-xs sm:text-sm text-slate-500">
+              <p className="text-xs sm:text-sm text-slate-600">
                 Toque na sua distribuidora para simular e garantir o desconto pelo WhatsApp.
               </p>
             </div>
@@ -120,7 +120,7 @@ export function Simulator() {
             <div
               role="tablist"
               aria-label="Filtrar distribuidoras por região"
-              className="flex flex-wrap items-center gap-1.5"
+              className="flex flex-wrap items-center gap-2"
             >
               {REGIONS.map((r) => {
                 const active = selectedRegion === r.id;
@@ -134,14 +134,14 @@ export function Simulator() {
                       setSelectedRegion(r.id);
                       if (r.id !== "todas") setShowAll(false);
                     }}
-                    className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                    className={`px-3.5 py-2 min-h-[38px] rounded-full text-xs font-semibold transition-colors cursor-pointer ${
                       active
                         ? "bg-[#0e526c] text-white shadow-sm"
-                        : "bg-slate-100 text-slate-600 hover:bg-slate-200/80 hover:text-[#0e526c]"
+                        : "bg-slate-100 text-slate-700 hover:bg-slate-200/80 hover:text-[#0e526c]"
                     }`}
                   >
                     {r.label}
-                    <span className="ml-1 text-[10px] opacity-70 font-mono">
+                    <span className="ml-1 text-[10px] opacity-80 font-mono">
                       {r.count}
                     </span>
                   </button>
@@ -152,7 +152,7 @@ export function Simulator() {
             <div className="relative w-full md:w-64 shrink-0">
               <Search
                 aria-hidden="true"
-                className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"
+                className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none"
               />
               <input
                 type="text"
@@ -160,13 +160,13 @@ export function Simulator() {
                 placeholder="Buscar estado ou distribuidora..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-8 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 bg-slate-50 text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0e526c] focus:bg-white placeholder:text-slate-400 transition-all"
+                className="w-full pl-9 pr-9 py-2.5 min-h-[42px] text-xs sm:text-sm rounded-xl border border-slate-200 bg-slate-50 text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0e526c] focus:bg-white placeholder:text-slate-500 transition-all"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery("")}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 p-0.5 cursor-pointer"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-800 p-1.5 cursor-pointer"
                   aria-label="Limpar busca"
                 >
                   <X className="w-4 h-4" />
@@ -187,7 +187,7 @@ export function Simulator() {
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex items-center justify-between gap-3 px-4 py-3 bg-white border-t border-l border-slate-200/70 hover:bg-[#f2f7fa] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0e526c]"
+                    className="group flex items-center justify-between gap-3 px-4 py-3.5 min-h-[48px] bg-white border-t border-l border-slate-200/70 hover:bg-[#f2f7fa] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0e526c]"
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
                       <span className="text-[11px] font-bold font-mono text-[#0e526c] bg-[#eaf2f5] px-2 py-0.5 rounded-md shrink-0">

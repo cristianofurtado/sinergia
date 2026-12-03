@@ -84,7 +84,7 @@ export function Ecosystem() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center animate-in fade-in duration-150">
             <div className="lg:col-span-6 space-y-4">
               <div className="space-y-1.5">
-                <span className="text-[11px] font-bold text-amber-600 uppercase tracking-wider block">
+                <span className="text-[11px] font-bold text-amber-800 uppercase tracking-wider block">
                   Energia por Assinatura (B2C & PMEs)
                 </span>
                 <h3 className="text-xl sm:text-2xl font-extrabold text-[#0e526c] leading-snug">
@@ -145,27 +145,27 @@ export function Ecosystem() {
 
                 <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
                   <div className="p-3 rounded-xl bg-white border border-slate-200 shadow-2xs">
-                    <span className="text-[10px] text-slate-500 block">Público-alvo</span>
+                    <span className="text-[10px] text-slate-600 block">Público-alvo</span>
                     <strong className="text-xs sm:text-sm text-slate-900 font-bold block mt-0.5">Residências & PMEs</strong>
-                    <span className="text-[10px] text-slate-400">Contas a partir de R$ 250</span>
+                    <span className="text-[10px] text-slate-600">Contas a partir de R$ 250</span>
                   </div>
 
                   <div className="p-3 rounded-xl bg-white border border-slate-200 shadow-2xs">
-                    <span className="text-[10px] text-slate-500 block">Faixa de Desconto</span>
-                    <strong className="text-xs sm:text-sm text-amber-600 font-bold block mt-0.5">15% a 26% Líquido</strong>
-                    <span className="text-[10px] text-slate-400">Varia por distribuidora</span>
+                    <span className="text-[10px] text-slate-600 block">Faixa de Desconto</span>
+                    <strong className="text-xs sm:text-sm text-amber-800 font-bold block mt-0.5">15% a 26% Líquido</strong>
+                    <span className="text-[10px] text-slate-600">Varia por distribuidora</span>
                   </div>
 
                   <div className="p-3 rounded-xl bg-white border border-slate-200 shadow-2xs">
-                    <span className="text-[10px] text-slate-500 block">Investimento</span>
-                    <strong className="text-xs sm:text-sm text-emerald-600 font-bold block mt-0.5">R$ 0,00 (Zero)</strong>
-                    <span className="text-[10px] text-slate-400">Sem taxa inicial</span>
+                    <span className="text-[10px] text-slate-600 block">Investimento</span>
+                    <strong className="text-xs sm:text-sm text-emerald-800 font-bold block mt-0.5">R$ 0,00 (Zero)</strong>
+                    <span className="text-[10px] text-slate-600">Sem taxa inicial</span>
                   </div>
 
                   <div className="p-3 rounded-xl bg-white border border-slate-200 shadow-2xs">
-                    <span className="text-[10px] text-slate-500 block">Regulamentação</span>
+                    <span className="text-[10px] text-slate-600 block">Regulamentação</span>
                     <strong className="text-xs sm:text-sm text-[#0e526c] font-bold block mt-0.5">Lei nº 14.300/22</strong>
-                    <span className="text-[10px] text-slate-400">Marco Legal Nacional</span>
+                    <span className="text-[10px] text-slate-600">Marco Legal Nacional</span>
                   </div>
                 </div>
 
@@ -242,27 +242,27 @@ export function Ecosystem() {
 
                 <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
                   <div className="p-3 rounded-xl bg-white border border-slate-200 shadow-2xs">
-                    <span className="text-[10px] text-slate-500 block">Público-alvo</span>
+                    <span className="text-[10px] text-slate-600 block">Público-alvo</span>
                     <strong className="text-xs sm:text-sm text-slate-900 font-bold block mt-0.5">Indústrias & Redes</strong>
-                    <span className="text-[10px] text-slate-400">Contas a partir de R$ 5.000</span>
+                    <span className="text-[10px] text-slate-600">Contas a partir de R$ 5.000</span>
                   </div>
 
                   <div className="p-3 rounded-xl bg-white border border-slate-200 shadow-2xs">
-                    <span className="text-[10px] text-slate-500 block">Economia Estimada</span>
+                    <span className="text-[10px] text-slate-600 block">Economia Estimada</span>
                     <strong className="text-xs sm:text-sm text-[#0e526c] font-bold block mt-0.5">Até 30% na Geração</strong>
-                    <span className="text-[10px] text-slate-400">Previsibilidade contratual</span>
+                    <span className="text-[10px] text-slate-600">Previsibilidade contratual</span>
                   </div>
 
                   <div className="p-3 rounded-xl bg-white border border-slate-200 shadow-2xs">
-                    <span className="text-[10px] text-slate-500 block">Fonte Energética</span>
-                    <strong className="text-xs sm:text-sm text-emerald-600 font-bold block mt-0.5">100% Renovável</strong>
-                    <span className="text-[10px] text-slate-400">Certificado I-REC / ESG</span>
+                    <span className="text-[10px] text-slate-600 block">Fonte Energética</span>
+                    <strong className="text-xs sm:text-sm text-emerald-800 font-bold block mt-0.5">100% Renovável</strong>
+                    <span className="text-[10px] text-slate-600">Certificado I-REC / ESG</span>
                   </div>
 
                   <div className="p-3 rounded-xl bg-white border border-slate-200 shadow-2xs">
-                    <span className="text-[10px] text-slate-500 block">Cobertura</span>
+                    <span className="text-[10px] text-slate-600 block">Cobertura</span>
                     <strong className="text-xs sm:text-sm text-slate-900 font-bold block mt-0.5">100% Nacional</strong>
-                    <span className="text-[10px] text-slate-400">Todas as distribuidoras</span>
+                    <span className="text-[10px] text-slate-600">Todas as distribuidoras</span>
                   </div>
                 </div>
 
@@ -339,27 +339,27 @@ export function Ecosystem() {
 
                 <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
                   <div className="p-3 rounded-xl bg-white border border-slate-200 shadow-2xs">
-                    <span className="text-[10px] text-slate-500 block">Tipo de Receita</span>
-                    <strong className="text-xs sm:text-sm text-emerald-700 font-bold block mt-0.5">Recorrente Mensal</strong>
-                    <span className="text-[10px] text-slate-400">Ganhos contínuos</span>
+                    <span className="text-[10px] text-slate-600 block">Tipo de Receita</span>
+                    <strong className="text-xs sm:text-sm text-emerald-800 font-bold block mt-0.5">Recorrente Mensal</strong>
+                    <span className="text-[10px] text-slate-600">Ganhos contínuos</span>
                   </div>
 
                   <div className="p-3 rounded-xl bg-white border border-slate-200 shadow-2xs">
-                    <span className="text-[10px] text-slate-500 block">Adesão do Cliente</span>
+                    <span className="text-[10px] text-slate-600 block">Adesão do Cliente</span>
                     <strong className="text-xs sm:text-sm text-slate-900 font-bold block mt-0.5">100% Gratuita</strong>
-                    <span className="text-[10px] text-slate-400">Zero barreiras de entrada</span>
+                    <span className="text-[10px] text-slate-600">Zero barreiras de entrada</span>
                   </div>
 
                   <div className="p-3 rounded-xl bg-white border border-slate-200 shadow-2xs">
-                    <span className="text-[10px] text-slate-500 block">Ferramentas</span>
+                    <span className="text-[10px] text-slate-600 block">Ferramentas</span>
                     <strong className="text-xs sm:text-sm text-[#0e526c] font-bold block mt-0.5">Esteira Digital</strong>
-                    <span className="text-[10px] text-slate-400">Simulador + Assinatura</span>
+                    <span className="text-[10px] text-slate-600">Simulador + Assinatura</span>
                   </div>
 
                   <div className="p-3 rounded-xl bg-white border border-slate-200 shadow-2xs">
-                    <span className="text-[10px] text-slate-500 block">Escalabilidade</span>
+                    <span className="text-[10px] text-slate-600 block">Escalabilidade</span>
                     <strong className="text-xs sm:text-sm text-slate-900 font-bold block mt-0.5">Nacional</strong>
-                    <span className="text-[10px] text-slate-400">Atuação em múltiplos estados</span>
+                    <span className="text-[10px] text-slate-600">Atuação em múltiplos estados</span>
                   </div>
                 </div>
 

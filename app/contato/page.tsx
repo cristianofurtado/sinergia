@@ -25,7 +25,7 @@ export default function ContatoPage() {
           Telefone / WhatsApp:{" "}
           <a
             href={`https://wa.me/${SITE_INFO.primaryPhoneRaw}`}
-            className="font-semibold text-[#0e526c] hover:underline"
+            className="font-semibold text-[#0e526c] underline underline-offset-2 hover:text-[#0b4156]"
           >
             {SITE_INFO.primaryPhoneDisplay}
           </a>
@@ -39,7 +39,7 @@ export default function ContatoPage() {
               <strong>{member.name}</strong> ({member.region}) —{" "}
               <a
                 href={`https://wa.me/${member.phoneRaw}`}
-                className="text-[#0e526c] hover:underline"
+                className="font-semibold text-[#0e526c] underline underline-offset-2 hover:text-[#0b4156]"
               >
                 {member.phoneDisplay}
               </a>

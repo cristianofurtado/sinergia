@@ -135,7 +135,7 @@ export default function LogosPage() {
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-center pt-2">
             <div className="bg-white p-6 rounded-xl flex flex-col items-center justify-center gap-4 shadow-inner">
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-600">
                 Modo Horizontal (Fundo Claro)
               </span>
               <Image
@@ -148,7 +148,7 @@ export default function LogosPage() {
               />
             </div>
             <div className="bg-[#072430] p-6 rounded-xl flex flex-col items-center justify-center gap-4 border border-slate-800">
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-300">
                 Modo Horizontal (Fundo Escuro)
               </span>
               <Image
@@ -161,7 +161,7 @@ export default function LogosPage() {
               />
             </div>
             <div className="bg-white p-6 rounded-xl flex flex-col items-center justify-center gap-4 shadow-inner">
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-600">
                 Modo Vertical / Selo (Fundo Claro)
               </span>
               <Image
@@ -174,7 +174,7 @@ export default function LogosPage() {
               />
             </div>
             <div className="bg-[#072430] p-6 rounded-xl flex flex-col items-center justify-center gap-4 border border-slate-800">
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-300">
                 Modo Vertical / Selo (Fundo Escuro)
               </span>
               <Image
@@ -200,14 +200,14 @@ export default function LogosPage() {
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-mono font-bold text-slate-400">
+                    <span className="text-xs font-mono font-bold text-slate-600">
                       0{index + 1}
                     </span>
                     <h2 className="text-xl font-bold text-slate-900">
                       {logo.name}
                     </h2>
                   </div>
-                  <p className="text-xs text-slate-500 mt-1">{logo.focus}</p>
+                  <p className="text-xs text-slate-600 mt-1">{logo.focus}</p>
                 </div>
                 <div className="flex items-center gap-3">
                   <Badge variant="default">{logo.tag}</Badge>
@@ -226,9 +226,9 @@ export default function LogosPage() {
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-center">
                 {/* Canvas Fundo Claro */}
                 <div className="space-y-2">
-                  <div className="text-xs font-semibold text-slate-500 flex items-center justify-between">
+                  <div className="text-xs font-semibold text-slate-600 flex items-center justify-between">
                     <span>Fundo Claro (Original 400x150px):</span>
-                    <span className="font-mono text-[11px] text-slate-400">
+                    <span className="font-mono text-[11px] text-slate-600">
                       400 × 150 px
                     </span>
                   </div>
@@ -245,9 +245,9 @@ export default function LogosPage() {
 
                 {/* Canvas Fundo Escuro / Modo Noturno */}
                 <div className="space-y-2">
-                  <div className="text-xs font-semibold text-slate-500 flex items-center justify-between">
+                  <div className="text-xs font-semibold text-slate-600 flex items-center justify-between">
                     <span>Fundo Escuro / Contraste:</span>
-                    <span className="font-mono text-[11px] text-slate-400">
+                    <span className="font-mono text-[11px] text-slate-600">
                       Teste de Contraste
                     </span>
                   </div>

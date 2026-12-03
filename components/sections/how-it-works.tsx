@@ -78,7 +78,7 @@ export function HowItWorks() {
                         : "sm:flex-col"
                     }`}
                   >
-                    <span className="relative z-10 w-8 h-8 sm:w-10 sm:h-10 lg:w-11 lg:h-11 [@media(max-height:680px)]:w-7 [@media(max-height:680px)]:h-7 rounded-lg sm:rounded-xl bg-white border border-amber-300/70 text-amber-600 text-xs sm:text-sm lg:text-base font-black font-mono shrink-0 flex items-center justify-center shadow-sm">
+                    <span className="relative z-10 w-8 h-8 sm:w-10 sm:h-10 lg:w-11 lg:h-11 [@media(max-height:680px)]:w-7 [@media(max-height:680px)]:h-7 rounded-lg sm:rounded-xl bg-white border border-amber-300/70 text-amber-800 text-xs sm:text-sm lg:text-base font-black font-mono shrink-0 flex items-center justify-center shadow-sm">
                       {step.num}
                     </span>
                     <div className="min-w-0 flex-1">

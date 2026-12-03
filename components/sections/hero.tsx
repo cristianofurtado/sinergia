@@ -234,7 +234,7 @@ export function Hero() {
                         <span className="text-[10px] font-semibold text-slate-600 block leading-tight">
                           Desconto no mês
                         </span>
-                        <span className="text-xs sm:text-sm font-black text-amber-600 font-mono block leading-tight">
+                        <span className="text-xs sm:text-sm font-black text-amber-800 font-mono block leading-tight">
                           R$ {DESCONTO_MES.toLocaleString("pt-BR")},00
                         </span>
                       </div>

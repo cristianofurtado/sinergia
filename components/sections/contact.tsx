@@ -72,13 +72,14 @@ export function Contact() {
               </div>
 
               {/* Action Buttons Inside Card */}
-              <div className="space-y-2 pt-3 border-t border-slate-100">
+              <div className="space-y-2.5 pt-3 border-t border-slate-100">
                 <a
                   href={`https://wa.me/${member.phoneRaw}?text=${encodeURIComponent(
                     `Olá, ${member.name}! Gostaria de conversar sobre economia de energia e soluções da Energia Prospectar.`
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label={`Conversar no WhatsApp com ${member.name}`}
                   className="block"
                 >
                   <Button
@@ -86,16 +87,17 @@ export function Contact() {
                     size="md"
                     className="w-full font-bold text-slate-950 py-3 text-xs sm:text-sm shadow-xs hover:shadow"
                   >
-                    <MessageSquare className="w-4 h-4 mr-1.5 fill-slate-950" />
+                    <MessageSquare className="w-4 h-4 mr-1.5 fill-slate-950" aria-hidden="true" />
                     Conversar no WhatsApp
                   </Button>
                 </a>
 
                 <a
                   href={`tel:${member.phoneDisplay.replace(/[^0-9+]/g, "")}`}
-                  className="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-[#f0f5f8] border border-slate-200 text-xs font-bold text-[#0e526c] hover:bg-[#eaf2f5] active:scale-98 transition-all"
+                  aria-label={`Ligar para ${member.name} no número ${member.phoneDisplay}`}
+                  className="flex items-center justify-center gap-1.5 py-2.5 px-3 min-h-[42px] rounded-xl bg-[#f0f5f8] border border-slate-200 text-xs font-bold text-[#0e526c] hover:bg-[#eaf2f5] active:scale-98 transition-all"
                 >
-                  <Phone className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                  <Phone className="w-3.5 h-3.5 text-amber-600 shrink-0" aria-hidden="true" />
                   <span>{member.phoneDisplay}</span>
                 </a>
               </div>
